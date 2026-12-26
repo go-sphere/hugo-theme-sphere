@@ -1,0 +1,15 @@
+{{- /* A link to a page or a file of the site is checked: a broken one is a warning. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $href := .Destination -}}
+{{- $external := or $url.IsAbs (hasPrefix .Destination "//") -}}
+{{- if and $url.Path (not $external) -}}
+  {{- $suffix := printf "%s%s" (cond (ne $url.RawQuery "") (printf "?%s" $url.RawQuery) "") (cond (ne $url.Fragment "") (printf "#%s" $url.Fragment) "") -}}
+  {{- with or (.PageInner.GetPage $url.Path) (.PageInner.Resources.Get $url.Path) -}}
+    {{- $href = printf "%s%s" .RelPermalink $suffix -}}
+  {{- else -}}
+    {{- $href = relURL (strings.TrimPrefix "/" .Destination) -}}
+    {{- if not (fileExists (path.Join "static" $url.Path)) }}{{ warnf "%s links to %q, which does not exist" .PageInner.Path .Destination }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $external (hasPrefix $url.Scheme "http") }} class="external" target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

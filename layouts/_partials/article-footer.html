@@ -1,0 +1,17 @@
+<footer class="article-footer">
+  {{ if or (not .Lastmod.IsZero) (and site.Params.editURL .File) }}
+  <p>
+    {{ if not .Lastmod.IsZero }}<span>{{ T "updated" (dict "date" (.Lastmod | time.Format ":date_long")) }}</span>{{ end }}
+    {{ if and site.Params.editURL .File }}<a href="{{ site.Params.editURL }}/{{ path.Join .File.Path }}">{{ partial "icon.html" "pencil" }}{{ T "edit" }}</a>{{ end }}
+  </p>
+  {{ end }}
+  {{ with partial "root.html" . }}
+  {{ $pages := partialCached "in-order.html" . . }}
+  {{ $at := 0 }}
+  {{ range $i, $page := $pages }}{{ if eq $page $ }}{{ $at = $i }}{{ end }}{{ end }}
+  <nav class="pager">
+    {{ if gt $at 0 }}{{ with index $pages (sub $at 1) }}<a rel="prev" href="{{ .RelPermalink }}"><span>{{ T "previous" }}</span>{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    {{ if lt (add $at 1) (len $pages) }}{{ with index $pages (add $at 1) }}<a rel="next" href="{{ .RelPermalink }}"><span>{{ T "next" }}</span>{{ .LinkTitle }}</a>{{ end }}{{ end }}
+  </nav>
+  {{ end }}
+</footer>

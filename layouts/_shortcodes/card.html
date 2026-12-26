@@ -1,0 +1,9 @@
+{{- $text := .Get "text" -}}
+{{- $href := .Get "link" -}}
+{{- with .Page.GetPage $href -}}
+  {{- $href = .RelPermalink -}}
+  {{- $text = $text | default (partial "description.html" .) -}}
+{{- else -}}
+  {{- $href = partial "href.html" $href -}}
+{{- end -}}
+{{- partial "card.html" (dict "href" $href "title" (.Get "title") "icon" (.Get "icon") "text" $text) -}}

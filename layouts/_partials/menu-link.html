@@ -1,0 +1,4 @@
+{{- $external := (urls.Parse .URL).IsAbs -}}
+<a href="{{ .URL }}"{{ if $external }} target="_blank" rel="noopener"{{ end }}{{ if .Params.icon }} class="icon-button" aria-label="{{ .Name }}"{{ end }}>
+  {{- with .Params.icon }}{{ partial "icon.html" . }}{{ else }}{{ .Name }}{{ if $external }}{{ partial "icon.html" "arrow-up-right" }}{{ end }}{{ end -}}
+</a>

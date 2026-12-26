@@ -1,0 +1,7 @@
+{{- /* What the reader runs is on navy, what the reader reads is not. */ -}}
+{{- $lang := cond (transform.CanHighlight .Type) .Type "text" -}}
+<figure class="code{{ if in (slice "bash" "sh" "shell" "console") .Type }} code-shell{{ end }}">
+  {{ with .Attributes.filename }}<figcaption>{{ . }}</figcaption>{{ end }}
+  {{ highlight .Inner $lang (merge .Options (dict "noClasses" false)) }}
+  {{ partial "copy.html" . }}
+</figure>

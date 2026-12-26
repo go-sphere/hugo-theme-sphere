@@ -1,0 +1,17 @@
+{{- $toc := and (ne .Params.toc false) (gt (len (findRE `<li>` .TableOfContents 2)) 1) -}}
+<div class="columns">
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . | markdownify }}</p>{{ end }}
+    {{ if $toc }}<details class="toc-inline"><summary>{{ T "toc" }}{{ partial "icon.html" "chevron-down" }}</summary>{{ .TableOfContents }}</details>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{ if and (not .IsPage) (not (.HasShortcode "cards")) }}
+    <ul class="cards">
+      {{ range .Pages }}{{ partial "card.html" (dict "href" .RelPermalink "title" .LinkTitle "text" (partial "description.html" .)) }}{{ end }}
+    </ul>
+    {{ end }}
+    {{ partial "article-footer.html" . }}
+  </article>
+  {{ if $toc }}<aside class="toc"><h2>{{ T "toc" }}</h2>{{ .TableOfContents }}</aside>
+  {{ else }}{{- /* An empty column keeps the text in the same place on every page. */ -}}<div class="toc"></div>{{ end }}
+</div>

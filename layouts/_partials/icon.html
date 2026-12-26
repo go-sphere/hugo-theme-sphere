@@ -1,0 +1,2 @@
+{{- $icon := printf "icons/%s.svg" . -}}
+{{- with resources.Get $icon }}{{ .Content | safeHTML }}{{ else }}{{ errorf "no icon %q: add assets/%s" . $icon }}{{ end -}}

@@ -1,0 +1,17 @@
+{{- /* One entry for the start of each page and for each h2, so that a result leads to the right place. */ -}}
+{{- $entries := slice -}}
+{{- range where site.RegularPages.ByWeight "Params.search" "ne" false -}}
+  {{- $page := . -}}
+  {{- range $i, $part := split .Content "<h2 " -}}
+    {{- $url := $page.RelPermalink -}}
+    {{- $heading := "" -}}
+    {{- if $i -}}
+      {{- $url = printf "%s#%s" $url (index (findRESubmatch `^id="([^"]+)"` $part) 0 1) -}}
+      {{- $heading = index (split $part "</h2>") 0 | printf "<h2 %s" | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- $part = delimit (after 1 (split $part "</h2>")) "" -}}
+    {{- end -}}
+    {{- $text := $part | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- $entries = $entries | append (dict "url" $url "page" $page.LinkTitle "heading" $heading "text" $text) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (resources.FromString "search.json" (jsonify $entries) | fingerprint).RelPermalink -}}

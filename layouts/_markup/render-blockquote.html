@@ -1,0 +1,9 @@
+{{- if eq .Type "alert" -}}
+{{- $icons := dict "note" "info" "tip" "lightbulb" "important" "message-square-exclamation-point" "warning" "triangle-exclamation-point" "caution" "octagon-exclamation-point" -}}
+<div class="alert alert-{{ .AlertType }}">
+  <p class="alert-title">{{ partial "icon.html" (index $icons .AlertType | default "info") }}{{ .AlertTitle | default (T .AlertType) }}</p>
+  {{ .Text }}
+</div>
+{{- else -}}
+<blockquote>{{ .Text }}</blockquote>
+{{- end -}}

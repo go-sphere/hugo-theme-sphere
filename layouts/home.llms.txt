@@ -1,0 +1,14 @@
+# {{ site.Title }}
+{{ with site.Params.description }}
+> {{ . }}
+{{ end }}
+{{- range site.Sections }}{{ template "llms-section" . }}{{ end }}
+{{- define "llms-section" }}
+{{- with .RegularPages }}
+## {{ $.Title }}
+
+{{ range . }}- [{{ .Title }}]({{ .Permalink }}): {{ partial "description.html" . }}
+{{ end }}
+{{- end }}
+{{- range .Sections }}{{ template "llms-section" . }}{{ end }}
+{{- end }}

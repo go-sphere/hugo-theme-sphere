@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="not-found">
+  <img src="{{ partial "logo.html" 384 }}" width="192" height="192" alt="">
+  <h1>{{ T "notFound" }}</h1>
+  <p>{{ T "notFoundText" }}</p>
+  <p class="actions">
+    <a class="button" href="{{ site.Home.RelPermalink }}">{{ T "home" }}</a>
+    <button class="button button-quiet" data-search>{{ T "search" }}</button>
+  </p>
+</div>
+{{ end }}

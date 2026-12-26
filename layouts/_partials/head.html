@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{ $description := cond .IsHome (site.Params.description | default "") (partial "description.html" .) }}
+<title>{{ $title }}</title>
+{{ with $description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+{{ with $description }}<meta property="og:description" content="{{ . }}">{{ end }}
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond .IsHome "website" "article" }}">
+<link rel="icon" type="image/png" href="{{ partial "logo.html" 64 }}">
+<link rel="apple-touch-icon" href="{{ partial "logo.html" 180 }}">
+{{ range .AlternativeOutputFormats }}<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink }}" title="{{ site.Title }}">
+{{ end }}
+<script>
+  // Before the first paint, or the page flashes in the other theme.
+  if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;
+</script>
+{{ range slice "go-regular" "go-bold" }}<link rel="preload" as="font" type="font/woff2" href="{{ printf "fonts/%s.woff2" . | relURL }}" crossorigin>
+{{ end }}
+{{ $css := slice (resources.Get "css/tokens.css") (resources.Get "css/theme.css") }}
+{{ with resources.Get "css/custom.css" }}{{ $css = $css | append . }}{{ end }}
+{{ with $css | resources.Concat "css/sphere.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+{{ with resources.Get "js/theme.js" | minify | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}

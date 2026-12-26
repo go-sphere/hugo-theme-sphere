@@ -1,0 +1,6 @@
+<ul class="icons">
+  {{- range resources.Match "icons/*.svg" }}
+  {{- $name := path.BaseName .Name }}
+  <li>{{ partial "icon.html" $name }}<code>{{ $name }}</code></li>
+  {{- end }}
+</ul>

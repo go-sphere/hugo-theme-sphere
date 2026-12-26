@@ -1,0 +1,4 @@
+{{- /* The top section of a page, whose pages are in the sidebar. False for the home page and what is right below it. */ -}}
+{{- $root := false -}}
+{{- with .FirstSection }}{{ if not .IsHome }}{{ $root = . }}{{ end }}{{ end -}}
+{{- return $root -}}

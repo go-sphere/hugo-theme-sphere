@@ -1,0 +1,23 @@
+skip: Skip to content
+menu: Menu
+search: Search
+searchHint: Search the documentation
+searchEmpty: Nothing matches these words.
+searchFailed: The search index could not be loaded.
+theme: Switch between light and dark
+toc: On this page
+copy: Copy
+copied: Copied
+anchor: Link to this section
+edit: Edit this page
+updated: Updated {{ .date }}
+previous: Previous
+next: Next
+notFound: This page does not exist
+notFoundText: The address may be wrong, or the page has moved. Search for it, or start from the home page.
+home: Go to the home page
+note: Note
+tip: Tip
+important: Important
+warning: Warning
+caution: Caution

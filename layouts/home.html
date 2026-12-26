@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ with .Params.hero }}
+{{ $traces := .traces }}
+<div class="hero">
+  <h1>{{ .title | default $.Title }}</h1>
+  {{ with .text }}<p class="hero-text">{{ . | markdownify }}</p>{{ end }}
+  <div class="actions">
+    {{ range $i, $action := .actions }}
+      <a class="button{{ if $i }} button-quiet{{ end }}" href="{{ partial "href.html" .link }}">{{ .text }}</a>
+    {{ end }}
+    {{ with .command }}
+      <div class="command"><code>{{ . }}</code>{{ partial "copy.html" . }}</div>
+    {{ end }}
+  </div>
+  {{ with .source }}
+  <div class="circuit">
+    <figure class="code">
+      <figcaption>{{ .name }}</figcaption>
+      {{ highlight (strings.TrimSpace .code) .lang (dict "noClasses" false) }}
+    </figure>
+    <ul>
+      {{ range $traces }}<li><span class="trace"></span><strong>{{ .name }}</strong><span>{{ .text }}</span></li>{{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+{{ with .Params.features }}
+<ul class="features">
+  {{ range . }}
+  <li>
+    <h2>{{ if .link }}<a href="{{ partial "href.html" .link }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
+    <p>{{ .text | markdownify }}</p>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+{{ with .Content }}<div class="prose home-content">{{ . }}</div>{{ end }}
+{{ end }}

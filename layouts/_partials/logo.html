@@ -1,0 +1,8 @@
+{{- $size := . -}}
+{{- $src := "" -}}
+{{- with resources.Get (site.Params.logo | default "images/sphere.png") -}}
+  {{- $src = (.Resize (printf "%dx%d" $size $size)).RelPermalink -}}
+{{- else -}}
+  {{- errorf "the logo %q is not in assets" site.Params.logo -}}
+{{- end -}}
+{{- return $src -}}

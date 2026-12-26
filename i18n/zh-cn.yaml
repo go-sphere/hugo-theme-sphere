@@ -1,0 +1,23 @@
+skip: 跳到正文
+menu: 菜单
+search: 搜索
+searchHint: 搜索文档
+searchEmpty: 没有匹配的内容。
+searchFailed: 搜索索引加载失败。
+theme: 切换浅色和深色
+toc: 本页目录
+copy: 复制
+copied: 已复制
+anchor: 本节链接
+edit: 编辑此页
+updated: 更新于 {{ .date }}
+previous: 上一页
+next: 下一页
+notFound: 页面不存在
+notFoundText: 地址可能有误，或页面已移动。可以搜索，或从首页开始。
+home: 回到首页
+note: 说明
+tip: 提示
+important: 重要
+warning: 警告
+caution: 注意

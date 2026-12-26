@@ -1,0 +1,24 @@
+{{- /* On a wide screen it stands beside a page of a section. Elsewhere it is a drawer, which also has the menu. */ -}}
+<aside class="sidebar" id="_sidebar" popover>
+  {{ partial "brand.html" . }}
+  <button class="search-button" type="button" data-search>{{ partial "icon.html" "search" }}{{ T "search" }}<kbd>⌘K</kbd></button>
+  {{ with .root }}
+  <nav class="nav" aria-label="{{ .Title }}">
+    <ul>
+      <li>{{ partial "nav-link.html" (dict "page" . "current" $.page) }}</li>
+      {{ partial "nav-items.html" (dict "pages" .Pages "current" $.page "open" true) }}
+    </ul>
+  </nav>
+  {{ end }}
+  <nav class="nav drawer-menu" aria-label="{{ T "menu" }}">
+    <ul>
+      {{ range site.Menus.main }}
+      <li>
+        {{ if .HasChildren }}<span class="nav-group">{{ .Name }}</span>
+        <ul>{{ range .Children }}<li>{{ partial "menu-link.html" . }}</li>{{ end }}</ul>
+        {{ else }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </nav>
+</aside>

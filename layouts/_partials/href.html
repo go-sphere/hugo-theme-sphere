@@ -1,0 +1,11 @@
+{{- /* The address for a link from the front matter or the menu: a page, a file, or another site. */ -}}
+{{- $url := urls.Parse . -}}
+{{- $href := . -}}
+{{- if not (or $url.IsAbs (hasPrefix . "//")) -}}
+  {{- with site.GetPage $url.Path -}}
+    {{- $href = printf "%s%s" .RelPermalink (cond (ne $url.Fragment "") (printf "#%s" $url.Fragment) "") -}}
+  {{- else -}}
+    {{- $href = relURL (strings.TrimPrefix "/" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $href -}}

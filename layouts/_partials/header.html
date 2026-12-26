@@ -1,0 +1,23 @@
+<header class="site-header">
+  <button class="icon-button menu-button" type="button" popovertarget="_sidebar" aria-label="{{ T "menu" }}">{{ partial "icon.html" "menu" }}</button>
+  {{ partial "brand.html" . }}
+  {{ if .root }}
+  <nav class="breadcrumbs" aria-label="Breadcrumbs">
+    {{ range .page.Ancestors.Reverse }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+  </nav>
+  {{ end }}
+  <nav class="site-menu" aria-label="{{ T "menu" }}">
+    {{ range site.Menus.main }}
+      {{ if .HasChildren }}
+        <details name="site-menu">
+          <summary>{{ .Name }}{{ partial "icon.html" "chevron-down" }}</summary>
+          <ul>{{ range .Children }}<li>{{ partial "menu-link.html" . }}</li>{{ end }}</ul>
+        </details>
+      {{ else }}
+        {{ partial "menu-link.html" . }}
+      {{ end }}
+    {{ end }}
+  </nav>
+  <button class="icon-button header-search" type="button" data-search aria-label="{{ T "search" }}">{{ partial "icon.html" "search" }}</button>
+  <button class="icon-button" type="button" data-theme-toggle aria-label="{{ T "theme" }}">{{ partial "icon.html" "sun" }}{{ partial "icon.html" "moon" }}</button>
+</header>

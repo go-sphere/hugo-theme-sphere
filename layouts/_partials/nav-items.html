@@ -1,0 +1,11 @@
+{{- /* The sections of the first level are open, and those below only on the way to the current page. */ -}}
+{{- $current := .current -}}
+{{- $open := .open -}}
+{{- range .pages }}
+<li{{ if .IsSection }} class="nav-section"{{ end }}>
+  {{ partial "nav-link.html" (dict "page" . "current" $current) }}
+  {{ if and .IsSection .Pages (or $open (eq . $current) (.IsAncestor $current)) }}
+  <ul>{{ partial "nav-items.html" (dict "pages" .Pages "current" $current "open" false) }}</ul>
+  {{ end }}
+</li>
+{{- end -}}

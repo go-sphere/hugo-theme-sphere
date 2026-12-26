@@ -1,0 +1,8 @@
+{{- $src := .Destination -}}
+{{- $size := "" -}}
+{{- with or (.PageInner.Resources.Get .Destination) (resources.Get .Destination) -}}
+  {{- $src = .RelPermalink -}}
+  {{- if ne .MediaType.SubType "svg" }}{{ $size = printf `width="%d" height="%d"` .Width .Height }}{{ end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} {{ $size | safeHTMLAttr }} loading="lazy">
+{{- /**/ -}}

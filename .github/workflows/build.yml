@@ -1,0 +1,28 @@
+name: CI
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # The oldest version in hugo.yaml, and the one in use.
+        hugo: [v0.158.0, v0.173.0]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - name: Install Hugo
+        run: go install github.com/gohugoio/hugo@${{ matrix.hugo }}
+      - name: Build the example site
+        run: make check

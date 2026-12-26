@@ -1,0 +1,10 @@
+{{- $index := partialCached "search-index.html" . site.Language.Lang -}}
+<dialog class="search" id="_search" data-index="{{ $index }}" data-empty="{{ T "searchEmpty" }}" data-failed="{{ T "searchFailed" }}" aria-label="{{ T "search" }}">
+  <form method="dialog">
+    {{ partial "icon.html" "search" }}
+    <input type="text" enterkeyhint="search" placeholder="{{ T "searchHint" }}" aria-label="{{ T "searchHint" }}" role="combobox" aria-expanded="true" aria-controls="_results" autocomplete="off" spellcheck="false">
+    <button class="icon-button" value="close" type="submit" formnovalidate aria-label="Esc">{{ partial "icon.html" "x" }}</button>
+  </form>
+  <ul id="_results" role="listbox" aria-label="{{ T "search" }}"></ul>
+  <p role="status"></p>
+</dialog>

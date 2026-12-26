@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>{{ partial "head.html" . }}</head>
+{{ $root := partial "root.html" . }}
+<body{{ if $root }} class="docs"{{ else if .IsHome }} class="home"{{ end }}>
+  <a class="skip" href="#_main">{{ T "skip" }}</a>
+  {{ partial "sidebar.html" (dict "page" . "root" $root) }}
+  <div class="frame">
+    {{ partial "header.html" (dict "page" . "root" $root) }}
+    {{- /* The IDs of the theme start with an underscore, because those of the headings do not. */}}
+    <main id="_main">{{ block "main" . }}{{ end }}</main>
+    {{ with site.Copyright }}<footer class="site-footer">{{ . | markdownify }}</footer>{{ end }}
+  </div>
+  {{ partial "search.html" . }}
+</body>
+</html>
