@@ -34,6 +34,7 @@ Every color is a variable in `assets/css/tokens.css` of the theme, with a value 
 | `title`, `linkTitle` | The title, and a shorter one for the sidebar |
 | `weight` | The place among the pages of the section |
 | `description` | The line under the title. Cards and `llms.txt` have it too |
+| `editURL` | The address of the source, if the page is copied from another repository |
 | `toc: false` | Leaves out the table of contents |
 | `search: false` | Leaves the page out of the search |
 

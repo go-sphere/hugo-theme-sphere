@@ -4,11 +4,9 @@
 {{ end }}
 {{- range site.Sections }}{{ template "llms-section" . }}{{ end }}
 {{- define "llms-section" }}
-{{- with .RegularPages }}
-## {{ $.Title }}
+## {{ .Title }}
 
-{{ range . }}- [{{ .Title }}]({{ .Permalink }}): {{ partial "description.html" . }}
+{{ range slice . | append .RegularPages }}- [{{ .Title }}]({{ .Permalink }}){{ with partial "description.html" . }}: {{ . }}{{ end }}
 {{ end }}
-{{- end }}
 {{- range .Sections }}{{ template "llms-section" . }}{{ end }}
 {{- end }}

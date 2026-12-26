@@ -1,8 +1,10 @@
+{{- $edit := .Params.editURL -}}
+{{- if and (not $edit) site.Params.editURL .File }}{{ $edit = printf "%s/%s" site.Params.editURL (path.Join .File.Path) }}{{ end -}}
 <footer class="article-footer">
-  {{ if or (not .Lastmod.IsZero) (and site.Params.editURL .File) }}
+  {{ if or (not .Lastmod.IsZero) $edit }}
   <p>
     {{ if not .Lastmod.IsZero }}<span>{{ T "updated" (dict "date" (.Lastmod | time.Format ":date_long")) }}</span>{{ end }}
-    {{ if and site.Params.editURL .File }}<a href="{{ site.Params.editURL }}/{{ path.Join .File.Path }}">{{ partial "icon.html" "pencil" }}{{ T "edit" }}</a>{{ end }}
+    {{ with $edit }}<a href="{{ . }}">{{ partial "icon.html" "pencil" }}{{ T "edit" }}</a>{{ end }}
   </p>
   {{ end }}
   {{ with partial "root.html" . }}
